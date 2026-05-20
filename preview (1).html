@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wedding of Parakshit & Manisha</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   DESIGN SYSTEM
+========================= */
+
+:root{
+--gold:#d4af37;
+--ivory:#f8f5f0;
+--red:#5b0a0a;
+--dark:#0b0b0b;
+--muted:rgba(255,255,255,0.7);
+
+--space-xl:180px;
+--space-lg:120px;
+--space-md:80px;
+--space-sm:40px;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:var(--dark);
+color:white;
+font-family:Inter;
+overflow-x:hidden;
+-webkit-font-smoothing:antialiased;
+}
+
+/* =========================
+   PRELOADER (FILM INTRO)
+========================= */
+
+#loader{
+position:fixed;
+inset:0;
+background:#0b0b0b;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:9999;
+animation:fadeOut 2.8s ease forwards;
+}
+
+.loader-text{
+font-family:Playfair Display;
+font-size:26px;
+letter-spacing:3px;
+color:var(--gold);
+}
+
+@keyframes fadeOut{
+0%{opacity:1;}
+80%{opacity:1;}
+100%{opacity:0;visibility:hidden;}
+}
+
+/* =========================
+   HERO (CINEMATIC TRAILER)
+========================= */
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:url("https://images.unsplash.com/photo-1523438885200-e635ba2c371e") center/cover no-repeat;
+transform:scale(1.1);
+filter:brightness(0.45);
+animation:zoom 12s ease infinite alternate;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+inset:0;
+background:radial-gradient(circle at center, transparent, rgba(0,0,0,0.85));
+}
+
+@keyframes zoom{
+from{transform:scale(1.1);}
+to{transform:scale(1.2);}
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+animation:fadeUp 1.5s ease;
+}
+
+.hero h1{
+font-family:Playfair Display;
+font-size:82px;
+letter-spacing:1px;
+}
+
+.hero p{
+margin-top:15px;
+color:var(--muted);
+}
+
+.hero span{
+display:block;
+margin-top:10px;
+color:var(--gold);
+letter-spacing:2px;
+}
+
+/* =========================
+   SECTIONS (FRAMER STYLE FLOW)
+========================= */
+
+section{
+padding:var(--space-xl) 20px;
+max-width:950px;
+margin:auto;
+text-align:center;
+
+opacity:0;
+transform:translateY(70px);
+transition:1.5s cubic-bezier(.2,.8,.2,1);
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+h2{
+font-family:Playfair Display;
+font-size:46px;
+margin-bottom:30px;
+}
+
+/* =========================
+   STORY CARDS
+========================= */
+
+.story-card{
+margin:20px 0;
+padding:25px;
+border-radius:16px;
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+transition:0.4s;
+}
+
+.story-card:hover{
+transform:translateY(-5px);
+border-color:var(--gold);
+}
+
+/* =========================
+   EVENTS (LUXURY THEMES)
+========================= */
+
+.events{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.event{
+padding:28px;
+border-radius:16px;
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.event h3{
+font-family:Playfair Display;
+font-size:24px;
+margin-bottom:10px;
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+margin-top:30px;
+}
+
+.gallery img{
+width:100%;
+border-radius:14px;
+transition:0.5s;
+cursor:pointer;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+filter:brightness(1.2);
+}
+
+/* =========================
+   RSVP
+========================= */
+
+input, select{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:8px;
+border:none;
+outline:none;
+}
+
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:14px 28px;
+border-radius:30px;
+background:var(--gold);
+color:black;
+text-decoration:none;
+font-weight:500;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+padding:60px;
+text-align:center;
+opacity:0.6;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PRELOADER -->
+<div id="loader">
+<div class="loader-text">Parakshit & Manisha</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+<div class="hero-content">
+<h1>Parakshit & Manisha</h1>
+<p>Two families. One sacred journey.</p>
+<span>25 June 2026</span>
+</div>
+</div>
+
+<!-- STORY -->
+<section class="reveal">
+<h2>Our Story</h2>
+
+<div class="story-card">We met as strangers, became friends, and found destiny.</div>
+<div class="story-card">Every moment brought us closer to forever.</div>
+<div class="story-card">Now we begin a new chapter — together.</div>
+</section>
+
+<!-- EVENTS -->
+<section class="reveal">
+<h2>Wedding Celebrations</h2>
+
+<div class="events">
+
+<div class="event">
+<h3>Haldi Ceremony</h3>
+<p>24 June 2026</p>
+<p>Thirumala Tirupati</p>
+</div>
+
+<div class="event">
+<h3>Muhurtham</h3>
+<p>25 June 2026</p>
+<p>Tharunala Tirupati</p>
+</div>
+
+<div class="event">
+<h3>Reception</h3>
+<p>28 June 2026</p>
+<p>L.S. Mahal, Aruppukottai</p>
+</div>
+
+</div>
+</section>
+
+<!-- GALLERY -->
+<section class="reveal">
+<h2>Moments</h2>
+
+<div class="gallery">
+<img src="https://source.unsplash.com/600x600/?indian-wedding">
+<img src="https://source.unsplash.com/601x601/?mandap">
+<img src="https://source.unsplash.com/602x602/?bride">
+<img src="https://source.unsplash.com/603x603/?wedding">
+</div>
+</section>
+
+<!-- RSVP -->
+<section class="reveal">
+<h2>RSVP</h2>
+
+<input placeholder="Your Name">
+<input placeholder="Number of Guests">
+<select>
+<option>Will Attend</option>
+<option>Not Attending</option>
+</select>
+
+<a class="btn" href="#">Send RSVP</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+“We look forward to celebrating this sacred moment with you.”
+</footer>
+
+<script>
+
+/* SCROLL REVEAL */
+const items=document.querySelectorAll(".reveal");
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){
+setTimeout(()=>e.target.classList.add("show"),120);
+}
+});
+},{threshold:0.15});
+
+items.forEach(el=>observer.observe(el));
+
+/* REMOVE LOADER */
+setTimeout(()=>{
+document.getElementById("loader").style.display="none";
+},2800);
+
+</script>
+
+</body>
+</html>
